@@ -5,9 +5,9 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout branch
-        uses: actions/checkout@v2
+        uses: actions/checkout@ee0669bd1cc54295c223e0bb666b733df41de1c5
       - name: Use Node.js 15.x
-        uses: actions/setup-node@v2.5.1
+        uses: actions/setup-node@1f8c6b94b26d0feae1e387ca63ccbdc44d27b561
         with:
           node-version: '15.x'
       - name: Install
@@ -24,9 +24,9 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout branch
-        uses: actions/checkout@v2
+        uses: actions/checkout@ee0669bd1cc54295c223e0bb666b733df41de1c5
       - name: Use Node.js 15.x
-        uses: actions/setup-node@v2.5.1
+        uses: actions/setup-node@1f8c6b94b26d0feae1e387ca63ccbdc44d27b561
         with:
           node-version: '15.x'
       - name: Install
@@ -46,9 +46,9 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout branch
-        uses: actions/checkout@v2
+        uses: actions/checkout@ee0669bd1cc54295c223e0bb666b733df41de1c5
       - name: Use Node.js 15.x
-        uses: actions/setup-node@v2.5.1
+        uses: actions/setup-node@1f8c6b94b26d0feae1e387ca63ccbdc44d27b561
         with:
           node-version: '15.x'
       - name: Install
@@ -78,14 +78,14 @@ jobs:
     runs-on: ubuntu-latest
     needs: [pre-check, test, plugin-test]
     steps:
-      - uses: actions/checkout@v2
+      - uses: actions/checkout@ee0669bd1cc54295c223e0bb666b733df41de1c5
       - name: Check the package version
         id: check
-        uses: PostHog/check-package-version@v2
+        uses: PostHog/check-package-version@f540540cb12d45ec3c58d42dbf1d60070ed2d268
         with:
           path: ./apps/editor/
       - name: Use Node.js 15.x
-        uses: actions/setup-node@v2.5.1
+        uses: actions/setup-node@1f8c6b94b26d0feae1e387ca63ccbdc44d27b561
         with:
           node-version: '15.x'
       - name: Install
@@ -96,7 +96,7 @@ jobs:
           npm run build toastmark
           npm run build editor
       - name: Use Node.js 10.x
-        uses: actions/setup-node@v2.5.1
+        uses: actions/setup-node@1f8c6b94b26d0feae1e387ca63ccbdc44d27b561
         with:
           node-version: '10.x'
       - name: Install @toast-ui/doc
@@ -113,7 +113,7 @@ jobs:
           git add latest/dist -f
           git stash --include-untracked
       - name: Checkout gh-pages
-        uses: actions/checkout@v2
+        uses: actions/checkout@ee0669bd1cc54295c223e0bb666b733df41de1c5
         with:
           ref: gh-pages
       - name: Commit files
@@ -127,7 +127,7 @@ jobs:
           git add .
           git commit -m '${{ steps.check.outputs.committed-version }}'
       - name: Push changes
-        uses: ad-m/github-push-action@master
+        uses: ad-m/github-push-action@d30dc2d070765d7e509df00c34c5fa2dd636ff74
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
           branch: gh-pages

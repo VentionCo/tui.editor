@@ -10,7 +10,7 @@ jobs:
       WORKING_DIRECTORY: ./apps/editor
     steps:
       - name: checkout repository
-        uses: actions/checkout@v2
+        uses: actions/checkout@ee0669bd1cc54295c223e0bb666b733df41de1c5
       - name: create config variable
         working-directory: ${{ env.WORKING_DIRECTORY }}
         run: |
@@ -24,7 +24,7 @@ jobs:
         run: |
           echo ::set-env name=URLS::$(head -n 1 ./url.txt)
       - name: detect runtime error
-        uses: nhn/toast-ui.detect-runtime-error-actions@master
+        uses: nhn/toast-ui.detect-runtime-error-actions@5814edcc537d4268c591d8936b7fcc61274fa952
         with:
           global-error-log-variable: ${{ env.ERROR_VARIABLE }}
           urls: ${{ env.URLS }}
